@@ -7,11 +7,11 @@ class User(db.Model):
     """用户类"""
     # 继承db.Model已经自动是实现了__init__方法
     __tablename__ = 'user'
-    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    id = db.Column(db.Integer, primary_key=True, autoincrement=False)
     username = db.Column(db.String(255), nullable=False)
-    password = db.Column(db.String(255), nullable=False)
-    sex = db.Column(db.Integer, nullable=False) # 性别：男1/女0
-    age = db.Column(db.String(255), nullable=False)
+    password = db.Column(db.String(255), nullable=True)  # assist09数据集无密码，允许为空
+    sex = db.Column(db.Integer, nullable=True) # 性别：男1/女0，未知为NULL
+    age = db.Column(db.String(255), nullable=True) # assist09数据集无年龄信息
     role = db.Column(db.Integer, nullable=False) # 角色: 普通用户1/管理员0
     # 关联属性history_answers: 所有历史问题列表
 
@@ -37,7 +37,7 @@ class User(db.Model):
 
 class Question(db.Model):
     __tablename__ = 'question'
-    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    id = db.Column(db.Integer, primary_key=True, autoincrement=False)
     type = db.Column(db.String(255), nullable=True)
     skills = db.Column(db.String(255), nullable=True) # 技能id的字符串拼接
     # 关联属性related_answers: 所有相关的问题列表
@@ -62,12 +62,12 @@ class Question(db.Model):
 
 class Skill(db.Model):
     __tablename__ = 'skill'
-    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    id = db.Column(db.Integer, primary_key=True, autoincrement=False)
     name = db.Column(db.String(255), nullable=True)
     num_q = db.Column(db.Integer, nullable=False) # 相关的问题数量
 
     def __repr__(self):
-        return f'Skill[id: {self.id} name: {self.s_name}, num_q: {self.num_q}]'
+        return f'Skill[id: {self.id} name: {self.name}, num_q: {self.num_q}]'
 
     # 实现下面两个方法就可以使用函数python内置函数：dict()
     def keys(self):

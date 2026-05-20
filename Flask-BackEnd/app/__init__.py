@@ -11,9 +11,10 @@ import sys
 
 sys.path.append(os.path.join(os.path.dirname(__file__), 'alg'))
 sys.path.append(os.path.join(os.path.dirname(__file__), 'view'))
-sys.path.append('D:/Code/Python/Flask-BackEnd')
+sys.path.append('D:/GIKT-rec-sys/GIKKT-recommend-system/Flask-BackEnd')
 # 解决了算法模块无法引用的问题
-sys.path.append('F:/Environment/anaconda3/envs/gikt/Lib/site-packages/flask/app.py')
+# sys.path.append('F:/Environment/anaconda3/envs/gikt/Lib/site-packages/flask/app.py')
+# sys.path.append('D:/Anaconda/Lib/site-packages/flask/app.py')
 # 解决了数据库迁移找不到包的问题
 
 # 主机名
@@ -23,9 +24,9 @@ PORT = 3306
 # 用户名
 USERNAME = 'root'
 # 密码
-PASSWORD = 'root'
+PASSWORD = '123456'
 # 数据库名称
-DATABASE = 'er_gikt'
+DATABASE = 'gikt_rec_db'
 
 # 主文件配置
 

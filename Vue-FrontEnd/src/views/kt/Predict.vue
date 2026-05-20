@@ -2,7 +2,7 @@
 <template>
   <div>
     <!-- 顶排按钮和搜索框 -->
-    <div style="margin: 20px 0 20px 20px;">
+    <div style="margin: 20px 0 20px 20px; background-color: #f5f7fa; padding: 20px; border-radius: 8px; box-shadow: 0 2px 12px 0 rgba(0,0,0,0.1)">
       <el-input v-model="qListInput" placeholder="请输入题目ID[1-15793]（英文逗号分隔，例: 11,423,89）" style="width: 30%;"
                 clearable></el-input>
       <el-button type="primary" icon="el-icon-position" style="margin-left: 5px" @click="load">开始模拟</el-button>

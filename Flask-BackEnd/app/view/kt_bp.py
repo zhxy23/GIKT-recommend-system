@@ -5,18 +5,25 @@ import heapq
 import torch
 import numpy as np
 import traceback
+import sys
+import os
 from flask import Blueprint, request
 from icecream import ic
 from scipy import sparse
 
-from ..alg.params import DEVICE
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'model'))
+
+# from ..alg.params import DEVICE
 from ..entity import Answer, User, Question, Skill
+DEVICE = torch.device('cpu')
 
 kt_bp = Blueprint('kt', __name__, url_prefix='/kt')
-model = torch.load(f='app/alg/model/2023_05_17#19_26_12.pt')
-qq_table = sparse.load_npz('app/alg/data/qq_table.npz').toarray()
-qs_table = sparse.load_npz('app/alg/data/qs_table.npz').toarray()
-ss_table = sparse.load_npz('app/alg/data/ss_table.npz').toarray()
+# model = torch.load(f='app/model/model/2026_05_16#23_32_08.pt', weights_only=False)
+model = torch.load(f='app/model/model/2026_05_16#23_32_08.pt', map_location=torch.device('cpu'), weights_only=False)
+model.eval()
+qq_table = sparse.load_npz('app/model/data/qq_table.npz').toarray()
+qs_table = sparse.load_npz('app/model/data/qs_table.npz').toarray()
+ss_table = sparse.load_npz('app/model/data/ss_table.npz').toarray()
 
 # 返回历史答题记录
 @kt_bp.route('/history', methods=['GET'])

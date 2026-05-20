@@ -1,6 +1,6 @@
 **ER-GIKT-Flask-Vue** 
 
-基于GIKT深度知识追踪模型的习题推荐系统（毕业设计）
+基于GIKT深度知识追踪模型的习题推荐系统
 
 ### 目录结构
 
@@ -10,7 +10,6 @@
       * data  `数据集`
       * data_process.py `数据预处理`
       * gikt.py `GIKT模型`
-      * pebg.py `PEBG模型`
       * params.py `一些参数`
       * train.py `仅模型训练`
       * train_test.py `模型训练和测试-五折交叉验证`
@@ -103,7 +102,5 @@ npm run serve
 - 包引用（尤其是对算法包`alg`的引用）存在问题，使用了粗暴的解决方式 `sys.path.append()` ，且无法使用相对路径导入
 - flask数据库迁移会报错，只能自己手动通过DBMS修改
 
-### 项目界面展示
-![image](https://github.com/1191000814/ER-GIKT-Flask-Vue/assets/79617801/147783e0-7b6d-4ab9-b99f-244e9963c6e2)
 
 

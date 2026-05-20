@@ -21,11 +21,6 @@ const routes = [
     component: layout,
     redirect: "login", // 主页重定向到登录页面
     children: [
-      {
-        path: 'home',
-        name: 'home',
-        component: Home
-      },
       // 数据分析
       {
         path: 'history',

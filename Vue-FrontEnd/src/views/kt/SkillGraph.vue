@@ -1,7 +1,7 @@
 <!-- 知识点掌握图 -->
 <template>
   <!-- 顶排按钮和搜索框 -->
-  <div style="margin: 20px 0 20px 20px; width: 600px">
+  <div style="margin: 20px 0 20px 20px; background-color: #f5f7fa; padding: 20px; border-radius: 8px; box-shadow: 0 2px 12px 0 rgba(0,0,0,0.1); width: auto">
     <el-input v-model="sListInput" placeholder="请输入知识点ID[1-123]（英文逗号分隔，例: 25,109,84）" style="width: 30%;" clearable>
     </el-input>
     <el-button type="primary" icon="el-icon-search" style="margin-left: 5px" @click="load">搜索知识图谱</el-button>

@@ -5,7 +5,7 @@
 -->
 <template>
   <div>
-    <div style="margin: 20px 0 20px 20px;">
+    <div style="margin: 20px 0 20px 20px; background-color: #f5f7fa; padding: 20px; border-radius: 8px; box-shadow: 0 2px 12px 0 rgba(0,0,0,0.1)">
       <el-select placeholder="请选择推荐数量" v-model="num">
         <el-option
             v-for="item in numOption"

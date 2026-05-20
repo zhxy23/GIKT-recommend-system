@@ -1,6 +1,6 @@
 <template>
   <div style="padding: 10px">
-    <div style="margin: 10px 0">
+    <div style="margin: 10px 0; background-color: #f5f7fa; padding: 20px; border-radius: 8px; box-shadow: 0 2px 12px 0 rgba(0,0,0,0.1)">
       <el-button type="primary" icon="el-icon-plus" style="margin-left: 5px" @click="handleAdd">新增</el-button>
       <el-input v-model="search" placeholder="请输入习题ID" style="width: 20%; margin-left: 5px"
                 clearable></el-input>

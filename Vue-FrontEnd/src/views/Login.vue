@@ -83,7 +83,13 @@ export default {
           sessionStorage.setItem("user", JSON.stringify(res.data))
           // 在此会话中保存用户信息(setItem只能存储字符串)
           // console.log(sessionStorage.getItem("user"))
-          this.$router.push("/home")
+          
+          // 根据角色重定向：普通用户(role=1)跳转到答题记录，管理员(role=0)跳转到学生信息页
+          if (res.data.role === 1) {
+            this.$router.push("/history") // 普通用户跳转到答题记录
+          } else {
+            this.$router.push("/userData") // 管理员跳转到学生信息页
+          }
         } else {
           this.msg = "用户名或密码错误"
           this.formData.password = "" // 清空密码
